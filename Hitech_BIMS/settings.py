@@ -33,7 +33,7 @@ SECRET_KEY = "REMOVED"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']  # Allows all domains (use with caution in production)
 
 
 # Application definition
