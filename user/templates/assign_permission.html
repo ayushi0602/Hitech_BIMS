@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}User Permissions{% endblock %}
+
+{% block nav %}
+{% include 'main_top_navbar.html' with active_tab='user' %}
+{% endblock %}
+
+{% block content %}
+
+{% include '_user_management_subnavbar.html' with active_tab='user_permissions' %}
+
+{% endblock %}
