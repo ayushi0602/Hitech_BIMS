@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load picklist_tags %}
 
 {% block title %}{% if customer %}Edit{% else %}Add{% endif %} Customer — BIMS{% endblock %}
 
@@ -60,21 +61,11 @@
 
         <div class="col-md-3">
           <label for="contact_type" class="form-label">Party Type<span class="text-danger">*</span></label>
-          <select id="contact_type" name="contact_type" class="form-select" required>
-            <option value="" {% if not customer %}selected{% endif %} disabled>select</option>
-            {% for value, label in contact_types %}
-            <option value="{{ value }}" {% if customer.contact_type == value %}selected{% endif %}>{{ label }}</option>
-            {% endfor %}
-          </select>
+          {% render_picklist_field "sales.Customer.contact_type" current_value=customer.contact_type field_id="contact_type" field_name="contact_type" required=True %}
         </div>
         <div class="col-md-3">
           <label for="party_category" class="form-label">Party Category<span class="text-danger">*</span></label>
-          <select id="party_category" name="party_category" class="form-select" required>
-            <option value="" {% if not customer.party_category %}selected{% endif %} disabled>select</option>
-            {% for value, label in party_categories %}
-            <option value="{{ value }}" {% if customer.party_category == value %}selected{% endif %}>{{ label }}</option>
-            {% endfor %}
-          </select>
+          {% render_picklist_field "sales.Customer.party_category" current_value=customer.party_category field_id="party_category" field_name="party_category" required=True %}
         </div>
         <div class="col-md-3">
           <label for="gstin" class="form-label">GSTIN</label>
@@ -82,12 +73,7 @@
         </div>
         <div class="col-md-3">
           <label for="state" class="form-label">State of Supply</label>
-          <select id="state" name="state" class="form-select">
-            <option value="" {% if not customer.state %}selected{% endif %}>select</option>
-            {% for st in states_and_union_territories %}
-            <option value="{{ st }}" {% if customer.state == st %}selected{% endif %}>{{ st }}</option>
-            {% endfor %}
-          </select>
+          {% render_picklist_field "sales.Customer.state" current_value=customer.state field_id="state" field_name="state" %}
         </div>
 
         <div class="col-md-6">
