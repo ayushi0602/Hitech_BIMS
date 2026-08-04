@@ -273,11 +273,16 @@
 .ds table.ds-entry .form-control[readonly] { background: #f7f9fb; color: var(--ds-muted); }
 .ds table.ds-entry input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
 
-/* Column sizing by role. `width:1%` with nowrap is the shrink-to-fit idiom:
-   the browser gives the column exactly what its content needs. The grow
-   column takes the remainder, so the table fills the page without scrolling
-   until it genuinely cannot. */
-.ds table.ds-entry th.c-fit  { width: 1%; white-space: nowrap; }
+/* Column sizing by role.
+   Shrink-to-fit (`width:1%`) was applied to every column but one, so the whole
+   of a wide screen's slack landed in the single grow column — a Remarks box
+   half the page wide beside fields pinned to their floor. Instead the columns
+   are left to the browser's automatic algorithm, which hands each the space
+   its content asks for and shares the remainder in proportion. The row then
+   spreads across the screen rather than bunching at the left with one column
+   swallowing the rest. Numeric columns stay shrink-to-fit: a right-aligned
+   figure gains nothing from extra width. */
+.ds table.ds-entry th.c-fit  { white-space: nowrap; }
 .ds table.ds-entry th.c-grow { width: auto; }
 .ds table.ds-entry th.c-num  { width: 1%; white-space: nowrap; text-align: right; }
 

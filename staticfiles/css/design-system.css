@@ -1,0 +1,507 @@
+/* ===========================================================================
+   BIMS Design System
+   ===========================================================================
+   One type scale, one set of controls, one grid, used by every module.
+
+   Opt in per page with `class="ds"` on a wrapper. Nothing here applies until
+   that class is present, so the system can be rolled out a page at a time
+   instead of in one commit that changes every screen at once.
+
+   Everything is expressed as a custom property first and consumed second, so a
+   change to the scale is one edit rather than a search across files.
+   ======================================================================== */
+
+.ds {
+  /* -- type ------------------------------------------------------------- */
+  --ds-font: "Inter", "Segoe UI", "IBM Plex Sans", Roboto, system-ui, sans-serif;
+
+  --ds-kpi-number: 32px;      --ds-kpi-title: 13px;
+  --ds-page-heading: 26px;    --ds-module-heading: 22px;
+  --ds-card-heading: 18px;    --ds-section-heading: 16px;
+  --ds-group-heading: 15px;
+  --ds-label: 13px;           --ds-input: 14px;
+  --ds-button: 14px;
+  --ds-grid-header: 13px;     --ds-grid-data: 13px;
+  --ds-footer-total: 14px;
+  --ds-caption: 12px;         --ds-badge: 12px;
+  --ds-nav: 14px;             --ds-tooltip: 12px;
+
+  --ds-lh-heading: 1.3;       --ds-lh-text: 1.5;      --ds-lh-table: 1.45;
+
+  --ds-medium: 500;           --ds-semibold: 600;     --ds-bold: 700;
+
+  /* -- colour ----------------------------------------------------------- */
+  --ds-primary: #2563eb;      --ds-primary-soft: #eff5ff;
+  --ds-success: #0f9d58;      --ds-success-soft: #e8f6ee;
+  --ds-warning: #d97706;      --ds-warning-soft: #fff4e5;
+  --ds-danger:  #dc2626;      --ds-danger-soft:  #fdeced;
+  --ds-info:    #0ea5e9;      --ds-info-soft:    #e6f6fe;
+
+  /* Exact values from the reference mockup, which names the hexes the written
+     spec only described ("Dark Gray", "Light Gray"). */
+  --ds-bg: #f4f6f9;           --ds-card: #ffffff;
+  --ds-border: #e3e8ef;
+  --ds-text: #111827;         /* primary text   */
+  --ds-muted: #6b7280;        /* secondary text */
+  --ds-label-text: #374151;   /* form labels    */
+  --ds-placeholder: #9ca3af;
+  --ds-disabled: #d1d5db;
+  --ds-header-bg: #f7f9fb;    --ds-row-hover: #eff5ff;
+
+  /* -- metrics ---------------------------------------------------------- */
+  /* Compact by choice. The written spec says 42px controls and rows; an ERP is
+     used all day by people who want more rows on screen, so the vertical
+     metrics come down and everything else — type, colour, spacing — stays as
+     specified. 44px is kept where it earns its place: primary buttons, and
+     every control on mobile, which §26 requires as a touch target. */
+  --ds-control-h: 36px;       --ds-button-h: 44px;
+  --ds-row-h: 36px;           --ds-grid-header-h: 40px;
+  --ds-radius: 8px;           --ds-card-radius: 12px;
+  --ds-field-gap: 16px;       --ds-form-gap: 24px;    --ds-section-gap: 32px;
+
+  font-family: var(--ds-font);
+  color: var(--ds-text);
+  line-height: var(--ds-lh-text);
+  letter-spacing: 0;
+}
+
+/* Figures line up column-to-column whatever the digits are — the mockup calls
+   this out explicitly and it is what makes a money column readable. */
+.ds .ds-num, .ds td.ds-num, .ds tfoot td,
+.ds .ds-kpi-number, .ds input[type="number"] { font-variant-numeric: tabular-nums; }
+
+/* -- headings ----------------------------------------------------------- */
+.ds .ds-page-title   { font-size: var(--ds-page-heading); font-weight: var(--ds-bold);
+                       line-height: var(--ds-lh-heading); margin: 0; }
+.ds .ds-module-title { font-size: var(--ds-module-heading); font-weight: var(--ds-semibold);
+                       line-height: var(--ds-lh-heading); margin: 0; }
+.ds .ds-card-title   { font-size: var(--ds-card-heading); font-weight: var(--ds-semibold);
+                       line-height: var(--ds-lh-heading); margin: 0; }
+.ds .ds-section-title{ font-size: var(--ds-section-heading); font-weight: var(--ds-semibold);
+                       line-height: var(--ds-lh-heading); margin: 0; }
+.ds .ds-group-title  { font-size: var(--ds-group-heading); font-weight: var(--ds-medium); margin: 0; }
+.ds .ds-subtitle     { font-size: var(--ds-caption); color: var(--ds-muted); margin: 2px 0 0; }
+
+/* -- breadcrumb --------------------------------------------------------- */
+.ds .ds-breadcrumb {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-size: var(--ds-caption); color: var(--ds-muted);
+  margin: 0 0 12px;
+}
+.ds .ds-breadcrumb a { color: var(--ds-muted); text-decoration: none; }
+.ds .ds-breadcrumb a:hover { color: var(--ds-primary); }
+.ds .ds-breadcrumb [aria-current="page"] { color: var(--ds-text); font-weight: var(--ds-medium); }
+.ds .ds-crumb-sep { color: #cbd5e1; }
+
+/* -- cards -------------------------------------------------------------- */
+.ds .ds-card {
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-card-radius);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+.ds .ds-card-body { padding: 20px; }
+.ds .ds-card-body.flush { padding: 0; }
+
+/* -- form controls ------------------------------------------------------ */
+.ds .form-label,
+.ds .ds-label {
+  font-size: var(--ds-label); font-weight: var(--ds-medium);
+  color: var(--ds-label-text); margin-bottom: 6px; display: block;
+}
+.ds .form-control,
+.ds .form-select {
+  height: var(--ds-control-h);
+  font-size: var(--ds-input);
+  padding: 0 12px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  color: var(--ds-text);
+}
+.ds textarea.form-control { height: auto; padding: 10px 12px; }
+.ds .form-control::placeholder { font-size: var(--ds-label); color: var(--ds-placeholder); }
+.ds .form-control:disabled, .ds .form-select:disabled { color: var(--ds-disabled); background: #f9fafb; }
+.ds .form-control:focus,
+.ds .form-select:focus {
+  border-color: var(--ds-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+/* Select2 stands in for every select, so it has to match the native height. */
+.ds .select2-container--bootstrap-5 .select2-selection {
+  min-height: var(--ds-control-h);
+  border-radius: var(--ds-radius);
+  border-color: var(--ds-border);
+  font-size: var(--ds-input);
+}
+.ds .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+  line-height: calc(var(--ds-control-h) - 2px);
+  padding-left: 12px;
+}
+
+/* -- buttons ------------------------------------------------------------ */
+.ds .btn {
+  height: var(--ds-button-h);
+  padding: 0 22px;
+  font-size: var(--ds-button);
+  font-weight: var(--ds-medium);
+  border-radius: var(--ds-radius);
+  display: inline-flex; align-items: center; gap: 8px;
+  line-height: 1;
+}
+.ds .btn-sm { height: 34px; padding: 0 14px; font-size: var(--ds-caption); }
+.ds .btn-primary { background: var(--ds-primary); border-color: var(--ds-primary); }
+.ds .btn-primary:hover { background: #1d4fd8; border-color: #1d4fd8; }
+.ds .btn-outline-secondary { background: #fff; border-color: var(--ds-border); color: #48566d; }
+.ds .btn-outline-secondary:hover { background: #f7f9fb; color: var(--ds-text); }
+.ds .btn-danger { background: var(--ds-danger); border-color: var(--ds-danger); }
+
+/* Controls inside any table are dense by default. Applying the 42px standalone
+   height to a cell control is what makes existing entry screens feel bulky, and
+   there are ~180 of them — so the compact size is the rule rather than
+   something each page has to opt into. */
+.ds table .form-control,
+.ds table .form-select {
+  height: 32px; font-size: var(--ds-grid-data); padding: 0 8px; border-radius: 6px;
+}
+.ds table .select2-container--bootstrap-5 .select2-selection { min-height: 32px; }
+.ds table .select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+  line-height: 30px;
+}
+
+/* DataTables' export/column buttons are .btn, and at 44px they dominate the
+   toolbar they sit in. */
+.ds .dt-button.btn, .ds .dataTables_wrapper .btn-sm {
+  height: 32px; padding: 0 12px; font-size: var(--ds-caption);
+}
+.ds .dataTables_filter input, .ds .dataTables_length select { height: 34px; font-size: var(--ds-grid-data); }
+
+/* -- toolbar above a grid ----------------------------------------------- */
+.ds .ds-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 14px 16px; border-bottom: 1px solid var(--ds-border);
+}
+.ds .ds-toolbar .ds-toolbar-end { margin-left: auto; display: flex; gap: 8px; }
+
+/* -- grid --------------------------------------------------------------- */
+.ds .ds-grid-wrap { overflow-x: auto; }
+.ds table.ds-grid {
+  width: 100%; margin: 0; border-collapse: separate; border-spacing: 0;
+  line-height: var(--ds-lh-table);
+}
+.ds table.ds-grid thead th {
+  height: var(--ds-grid-header-h);
+  background: var(--ds-header-bg);
+  font-size: var(--ds-grid-header); font-weight: var(--ds-semibold);
+  color: #475569; text-align: left; white-space: nowrap;
+  padding: 0 12px; border-bottom: 1px solid var(--ds-border);
+  position: sticky; top: 0; z-index: 2;
+}
+.ds table.ds-grid tbody td {
+  height: var(--ds-row-h);
+  font-size: var(--ds-grid-data);
+  padding: 6px 12px;
+  border-bottom: 1px solid #f1f4f8;
+  vertical-align: middle;
+}
+.ds table.ds-grid tbody tr:hover td { background: var(--ds-row-hover); }
+.ds table.ds-grid tbody tr.is-selected td { box-shadow: inset 2px 0 0 var(--ds-primary); }
+.ds table.ds-grid tfoot td {
+  font-size: var(--ds-footer-total); font-weight: var(--ds-semibold);
+  background: var(--ds-header-bg); padding: 10px 12px;
+  border-top: 1px solid var(--ds-border);
+}
+.ds table.ds-grid .ds-check { width: 40px; text-align: center; }
+
+/* Alignment by data type, so a number is never left-aligned by accident. */
+.ds .ds-num, .ds th.ds-num, .ds td.ds-num { text-align: right; font-variant-numeric: tabular-nums; }
+.ds .ds-mid, .ds th.ds-mid, .ds td.ds-mid { text-align: center; }
+
+/* Standard column widths, applied to the header cell. */
+.ds .w-serial { width: 60px; }   .ds .w-code   { width: 120px; }
+.ds .w-name   { width: 250px; }  .ds .w-mobile { width: 140px; }
+.ds .w-gstin  { width: 170px; }  .ds .w-farm   { width: 180px; }
+.ds .w-shed   { width: 160px; }  .ds .w-item   { width: 250px; }
+.ds .w-batch  { width: 150px; }  .ds .w-qty    { width: 110px; }
+.ds .w-weight { width: 120px; }  .ds .w-rate   { width: 120px; }
+.ds .w-amount { width: 140px; }  .ds .w-status { width: 120px; }
+.ds .w-action { width: 120px; }
+
+/* -- entry grid (data-add screens) --------------------------------------
+   A line-item grid is a different problem from a list. Every cell holds a
+   control, so the 42px list row wastes a third of the screen, and hardcoded
+   per-column min-widths force a horizontal scrollbar whether or not the data
+   needs one.
+
+   Here the table sizes to its content: short fields shrink to fit, and the one
+   or two long ones absorb whatever is left. `field-sizing: content` lets the
+   controls themselves grow with what is typed, so a column is exactly as wide
+   as its longest value; browsers without it fall back to filling the cell,
+   which is the behaviour we had.
+   ---------------------------------------------------------------------- */
+.ds .ds-entry-wrap { overflow-x: auto; }
+.ds table.ds-entry {
+  width: 100%; margin: 0; table-layout: auto;
+  border-collapse: separate; border-spacing: 0;
+}
+.ds table.ds-entry thead th {
+  height: 36px; padding: 0 8px;
+  background: var(--ds-header-bg);
+  font-size: var(--ds-caption); font-weight: var(--ds-semibold);
+  color: #475569; text-align: left; white-space: nowrap;
+  border-bottom: 1px solid var(--ds-border);
+  position: sticky; top: 0; z-index: 2;
+}
+.ds table.ds-entry tbody td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #f1f4f8;
+  vertical-align: middle;
+}
+.ds table.ds-entry tbody tr:hover td { background: #fbfcfe; }
+
+/* Controls inside the grid: shorter and denser than a standalone form field,
+   and quiet until focused so the data reads as a table rather than as 60 boxes. */
+.ds table.ds-entry .form-control,
+.ds table.ds-entry .form-select {
+  height: 32px; font-size: var(--ds-grid-data);
+  padding: 0 8px; border-radius: 6px;
+  border-color: #eef1f5; background: #fff; width: 100%;
+}
+.ds table.ds-entry .form-control:hover,
+.ds table.ds-entry .form-select:hover { border-color: var(--ds-border); }
+.ds table.ds-entry .form-control:focus,
+.ds table.ds-entry .form-select:focus { border-color: var(--ds-primary); }
+.ds table.ds-entry .form-control[readonly] { background: #f7f9fb; color: var(--ds-muted); }
+.ds table.ds-entry input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Column sizing by role.
+   Shrink-to-fit (`width:1%`) was applied to every column but one, so the whole
+   of a wide screen's slack landed in the single grow column — a Remarks box
+   half the page wide beside fields pinned to their floor. Instead the columns
+   are left to the browser's automatic algorithm, which hands each the space
+   its content asks for and shares the remainder in proportion. The row then
+   spreads across the screen rather than bunching at the left with one column
+   swallowing the rest. Numeric columns stay shrink-to-fit: a right-aligned
+   figure gains nothing from extra width. */
+.ds table.ds-entry th.c-fit  { white-space: nowrap; }
+.ds table.ds-entry th.c-grow { width: auto; }
+.ds table.ds-entry th.c-num  { width: 1%; white-space: nowrap; text-align: right; }
+
+/* Floors, so a column never collapses to unusable — expressed in ch, which
+   tracks the font rather than guessing pixels. */
+.ds table.ds-entry .m-date  { min-width: 8.5rem; }
+.ds table.ds-entry .m-short { min-width: 6rem; }
+.ds table.ds-entry .m-num   { min-width: 5.5rem; }
+.ds table.ds-entry .m-mid   { min-width: 9rem; }
+.ds table.ds-entry .m-long  { min-width: 12rem; }
+
+/* Where the browser supports it, the control is exactly as wide as its value.
+   Guarded so it can only ever shrink a column, never overflow one. */
+@supports (field-sizing: content) {
+  .ds table.ds-entry .form-control:not([type="date"]),
+  .ds table.ds-entry .form-select {
+    field-sizing: content;
+    min-width: 100%; max-width: 100%;
+  }
+}
+
+/* A compact action column that does not claim a fixed 120px. */
+.ds table.ds-entry td.c-act { width: 1%; white-space: nowrap; text-align: center; }
+.ds table.ds-entry .btn-sm { height: 30px; padding: 0 10px; }
+
+/* -- KPI cards ---------------------------------------------------------- */
+.ds .ds-kpi {
+  min-height: 120px; padding: 20px;
+  background: var(--ds-card); border: 1px solid var(--ds-border);
+  border-radius: var(--ds-card-radius);
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+}
+.ds .ds-kpi-title  { font-size: var(--ds-kpi-title); font-weight: var(--ds-medium);
+                     color: var(--ds-muted); }
+.ds .ds-kpi-number { font-size: var(--ds-kpi-number); font-weight: var(--ds-bold);
+                     line-height: 1.15; }
+.ds .ds-kpi-trend  { font-size: var(--ds-caption); color: var(--ds-muted); }
+
+/* -- status badges ------------------------------------------------------ */
+.ds .ds-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; padding: 0 12px; border-radius: 20px;
+  font-size: var(--ds-badge); font-weight: var(--ds-medium); white-space: nowrap;
+}
+.ds .ds-badge.is-active,   .ds .ds-badge.is-approved,
+.ds .ds-badge.is-completed { background: var(--ds-success-soft); color: var(--ds-success); }
+.ds .ds-badge.is-pending,  .ds .ds-badge.is-draft,
+.ds .ds-badge.is-running   { background: var(--ds-warning-soft); color: var(--ds-warning); }
+.ds .ds-badge.is-cancelled { background: var(--ds-danger-soft);  color: var(--ds-danger); }
+.ds .ds-badge.is-inactive, .ds .ds-badge.is-closed { background: #eef1f5; color: var(--ds-muted); }
+.ds .ds-badge.is-info      { background: var(--ds-info-soft);    color: var(--ds-info); }
+
+/* -- grid footer: record count + pagination ----------------------------- */
+.ds .ds-grid-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 16px; border-top: 1px solid var(--ds-border);
+  font-size: var(--ds-caption); color: var(--ds-muted);
+}
+.ds .ds-grid-foot .ds-foot-end { margin-left: auto; }
+
+/* -- form layout: two columns, never four ------------------------------- */
+.ds .ds-form-grid { display: grid; gap: var(--ds-field-gap); grid-template-columns: repeat(2, 1fr); }
+.ds .ds-form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.ds .ds-form-section + .ds-form-section { margin-top: var(--ds-section-gap); }
+
+/* -- dialogs ------------------------------------------------------------ */
+.ds-modal .modal-dialog { max-width: 900px; }
+.ds-modal .modal-content { border-radius: var(--ds-card-radius); border: 0; }
+.ds-modal .modal-header,
+.ds-modal .modal-body,
+.ds-modal .modal-footer { padding: 24px; }
+.ds-modal .modal-header { border-bottom: 1px solid var(--ds-border); padding-bottom: 18px; }
+.ds-modal .modal-title { font-size: var(--ds-card-heading); font-weight: var(--ds-semibold); }
+.ds-modal .modal-footer { border-top: 1px solid var(--ds-border); justify-content: flex-end; gap: 8px; }
+
+/* -- responsive --------------------------------------------------------- */
+@media (max-width: 1023.98px) {
+  .ds .ds-form-grid, .ds .ds-form-grid.cols-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+  /* Touch targets stay at 44px even where the desktop control is 42. */
+  .ds .form-control, .ds .form-select { height: var(--ds-button-h); }
+  .ds .ds-toolbar { padding: 12px; }
+}
+
+
+/* ===========================================================================
+   Sidebar shell (spec sections 17 and 18)
+   ---------------------------------------------------------------------------
+   Opt-in per deployment: the body only becomes a two-column shell when
+   `ds-shell` is present, so the top navbar remains the layout until someone
+   chooses otherwise, and switching back is one flag rather than a revert.
+   ======================================================================== */
+body.ds-shell { --ds-sb-w: 260px; --ds-sb-w-collapsed: 72px; }
+body.ds-shell.ds-sb-collapsed { --ds-sb-w: var(--ds-sb-w-collapsed); }
+
+.ds-sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--ds-sb-w, 260px);
+  background: #0f172a; color: #cbd5e1;
+  display: flex; flex-direction: column;
+  transition: width .16s ease; z-index: 1040; overflow: hidden;
+}
+.ds-sb-brand {
+  display: flex; align-items: center; gap: 12px;
+  height: 64px; padding: 0 16px; flex: 0 0 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.ds-sb-logo {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px;
+  background: var(--ds-primary, #2563eb); color: #fff;
+  display: grid; place-items: center; font-size: 15px;
+}
+.ds-sb-brand-text { display: flex; flex-direction: column; line-height: 1.25; white-space: nowrap; }
+.ds-sb-brand-text strong { font-size: 14px; color: #fff; font-weight: 600; }
+.ds-sb-brand-text small { font-size: 11px; color: #7c8ba1; }
+
+.ds-sb-nav { flex: 1; overflow-y: auto; padding: 10px 8px; }
+.ds-sb-nav::-webkit-scrollbar { width: 6px; }
+.ds-sb-nav::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+
+.ds-sb-item {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 0 12px; height: 42px; border: 0; background: none;
+  color: #cbd5e1; font-size: 14px; font-weight: 500;
+  border-radius: 8px; text-decoration: none; cursor: pointer; text-align: left;
+}
+.ds-sb-item > i:first-child { width: 22px; font-size: 16px; text-align: center; flex: 0 0 22px; }
+.ds-sb-item:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.ds-sb-item.is-active { background: var(--ds-primary, #2563eb); color: #fff; }
+.ds-sb-caret { margin-left: auto; font-size: 10px; transition: transform .16s ease; opacity: .6; }
+.ds-sb-group.is-open .ds-sb-caret { transform: rotate(90deg); }
+
+.ds-sb-sub { display: none; padding: 2px 0 6px 34px; }
+.ds-sb-group.is-open .ds-sb-sub { display: block; }
+.ds-sb-section {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em;
+  color: #64748b; padding: 8px 10px 4px; font-weight: 600;
+}
+.ds-sb-link {
+  display: block; padding: 7px 10px; border-radius: 6px;
+  font-size: 13px; color: #94a3b8; text-decoration: none;
+}
+.ds-sb-link:hover { background: rgba(255, 255, 255, .06); color: #e2e8f0; }
+.ds-sb-link.is-active { color: #fff; background: rgba(37, 99, 235, .28); font-weight: 500; }
+
+.ds-sb-collapse {
+  height: 46px; border: 0; border-top: 1px solid rgba(255, 255, 255, .07);
+  background: none; color: #7c8ba1; font-size: 13px;
+  display: flex; align-items: center; gap: 12px; padding: 0 18px; cursor: pointer;
+}
+.ds-sb-collapse:hover { color: #fff; }
+.ds-sb-collapse i { width: 22px; text-align: center; }
+
+/* Collapsed: icons only. Labels are hidden rather than removed so the DOM and
+   the tab order stay put. */
+body.ds-sb-collapsed .ds-sb-label,
+body.ds-sb-collapsed .ds-sb-brand-text,
+body.ds-sb-collapsed .ds-sb-caret,
+body.ds-sb-collapsed .ds-sb-sub { display: none; }
+body.ds-sb-collapsed .ds-sb-item { justify-content: center; padding: 0; }
+
+/* The page sits beside the sidebar. */
+body.ds-shell .content { margin-left: var(--ds-sb-w, 260px); transition: margin-left .16s ease; }
+
+@media (max-width: 1023.98px) {
+  body.ds-shell .content { margin-left: 0; }
+  .ds-sidebar { transform: translateX(-100%); transition: transform .16s ease; }
+  body.ds-sb-open .ds-sidebar { transform: none; }
+}
+
+
+/* ===========================================================================
+   Reports (spec section 25)
+   ======================================================================== */
+.ds .co-stamp { font-size: 11px; color: var(--ds-muted); margin-top: 2px; }
+
+/* Frozen key columns. A wide report scrolls sideways and the row loses its
+   identity — the code and name stay put so a figure three metres right is
+   still attributable. Needs the scroll on the wrapper, which the report
+   layouts already have. */
+.ds .rpt-table th:first-child,
+.ds .rpt-table td:first-child,
+.ds table.ds-grid.freeze-1 th:first-child,
+.ds table.ds-grid.freeze-1 td:first-child {
+  position: sticky; left: 0; z-index: 1;
+  background: var(--ds-card);
+}
+.ds .rpt-table thead th:first-child,
+.ds table.ds-grid.freeze-1 thead th:first-child {
+  z-index: 3; background: var(--ds-header-bg);
+}
+/* A second frozen column opts in, because its offset depends on the first. */
+.ds table.ds-grid.freeze-2 th:nth-child(2),
+.ds table.ds-grid.freeze-2 td:nth-child(2) {
+  position: sticky; left: var(--ds-freeze-1, 120px); z-index: 1;
+  background: var(--ds-card);
+}
+.ds table.ds-grid.freeze-2 thead th:nth-child(2) { z-index: 3; background: var(--ds-header-bg); }
+/* The shadow is what tells you a column is frozen rather than just first. */
+.ds .rpt-table th:first-child::after,
+.ds .rpt-table td:first-child::after,
+.ds table.ds-grid.freeze-1 th:first-child::after,
+.ds table.ds-grid.freeze-1 td:first-child::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 6px;
+  transform: translateX(100%);
+  background: linear-gradient(90deg, rgba(16, 24, 40, .06), transparent);
+  pointer-events: none;
+}
+
+@media print {
+  /* Sticky is meaningless on paper and can leave a column overlapping. */
+  .ds .rpt-table th:first-child, .ds .rpt-table td:first-child,
+  .ds table.ds-grid.freeze-1 th:first-child, .ds table.ds-grid.freeze-1 td:first-child,
+  .ds table.ds-grid.freeze-2 th:nth-child(2), .ds table.ds-grid.freeze-2 td:nth-child(2) {
+    position: static;
+  }
+  .ds .rpt-table th:first-child::after, .ds .rpt-table td:first-child::after { display: none; }
+  /* Repeat the header on every printed page. */
+  .ds thead { display: table-header-group; }
+  .ds tfoot { display: table-footer-group; }
+  .ds tr { break-inside: avoid; }
+}
