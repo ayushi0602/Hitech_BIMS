@@ -379,22 +379,65 @@ body {
   .login-tiles-row { display: none; }
 }
 
-/* ---------- narrow screens -------------------------------------------- */
+/* ---------- narrow screens --------------------------------------------
+   These rules were written for an older markup -- `.login-pitch`,
+   `.login-hero`, `.login-tiles-row` -- and the page was rebuilt around
+   `.pitch` and `.form-col` without them following. Nothing matched, so a
+   phone kept the desktop's two columns: half a 390px screen for the form,
+   inside a body that is `height: 100vh; overflow: hidden`, which left the
+   username field above the top of a card that could not be scrolled to.
+   ---------------------------------------------------------------------- */
 
 @media (max-width: 980px) {
-  .login-shell { grid-template-columns: 1fr; gap: 32px; padding: 28px 20px; }
-  .login-card  { justify-self: stretch; max-width: none; padding: 32px 24px; }
-  .login-pitch h1 { font-size: 2rem; }
-  .login-hero  { height: 170px; }
+  /* The page scrolls here. The fixed-height body is for a desktop, where the
+     two panels are meant to fill the window exactly; on a handset it is what
+     hides half the form. */
+  body { height: auto; min-height: 100vh; overflow: visible; }
+  .login-shell { grid-template-columns: 1fr; min-height: 0; }
+  .form-col { padding: 24px 18px 28px; }
+  .login-card { max-width: 520px; margin: 0 auto; width: 100%; }
+
+  /* 16px fields, because iOS zooms the page in on anything smaller and does
+     not zoom back out -- on the login page that leaves the reader typing a
+     password into a box they cannot see the end of. A handset held sideways
+     is 844px wide and does the same thing, so this sits here rather than in
+     the phone-width block below. */
+  .control input { font-size: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .btn-login, .btn-otp { min-height: 46px; font-size: 0.95rem; }
+  .control .reveal { min-width: 44px; min-height: 44px; }
+  .remember input { width: 20px; height: 20px; }
+  .remember { min-height: 44px; }
 }
 
-/* Below tablet the pitch is scenery in front of the thing the user came for. */
+/* Below tablet the pitch is scenery in front of the thing the reader came
+   for -- but not the brand, which is the only thing saying whose login this
+   is. The panel keeps its name and loses its picture and its copy. */
 @media (max-width: 640px) {
-  .login-pitch, .login-hero { display: none; }
-  .login-brand { justify-content: center; margin-bottom: 24px; }
-  /* One row is the desktop card's whole point; a phone-width screen has no
-     room for it, so it wraps back to a grid instead of overflowing. */
-  .login-tiles-row { flex-wrap: wrap; gap: 14px 24px; padding: 12px 20px; }
-  .login-tiles-row .f-label, .login-tiles-row .f-sub { white-space: normal; }
-  .login-foot { justify-content: center; text-align: center; }
+  .pitch { min-height: 0; padding-bottom: 0; }
+  .pitch-photo, .pitch-wash, .pitch h1, .pitch p, .pitch-tiles { display: none; }
+  .pitch-body { padding: 18px 18px 0; }
+  .login-brand { justify-content: center; margin-bottom: 0; }
+  .login-shell { gap: 0; }
+  .form-col { padding: 14px 16px 24px; }
+  .login-card { padding: 22px 18px; }
+
+  .row-between { flex-wrap: wrap; gap: 6px 12px; }
+  .login-foot { justify-content: center; text-align: center; flex-wrap: wrap; }
+
+  /* The language chip is pinned to the top right of the window, where on a
+     phone the brand now is: it sat across "Hi Tech Farms". It goes to the
+     foot, in the flow, next to the support line. */
+  .lang {
+    position: static; margin: 4px auto 0; align-self: center;
+    font-size: 0.8rem; padding: 7px 12px;
+  }
+  .login-shell { padding-top: 10px; }
+
+  /* The feature strip is one nowrap row of four, which is the desktop card's
+     whole point and 39px wider than a phone. It wraps to a grid of two. */
+  .login-tiles-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px;
+    padding: 14px; justify-content: stretch;
+  }
+  .login-tiles-row .f-label { white-space: normal; }
 }
