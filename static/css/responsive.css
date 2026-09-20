@@ -88,29 +88,22 @@ img, svg, video { height: auto; }
   .bims-navbar .navbar-brand { margin-right: .25rem !important; }
 }
 
-/* Below the expand width the module tier has nothing to show.
+/* Below the expand width the module tier holds the modules, same as above it.
    -----------------------------------------------------------------------
-   Its links live in #mainNavCollapse, which the hamburger in the bar above
-   opens — and that collapse sits *inside* this bar, so the bar cannot simply
-   be hidden or the drawer would go with it. What it can do is stop reserving
-   room: the 32px it is given is deliberate on a desktop, where the module
-   names are in it, and on a phone it is 32px of empty green between the
-   header and the page. That band is what "the navigation bar isn't visible"
-   describes — a strip that looks like a navbar and holds nothing.
-
-   height:auto lets it be nothing when the drawer is shut and as tall as the
-   drawer when it is open. */
+   It used to hold nothing there: the links lived in a drawer the hamburger
+   opened, so the bar was an empty green strip and these rules collapsed it to
+   nothing and painted it transparent until the drawer was open. The modules
+   are a row again at every width now -- scrolled sideways on a phone, since
+   eleven of them will never fit across 390px -- so the bar is drawn, and the
+   transparency that used to hide it would now hide them: white text on the
+   page's own background. */
 @media (max-width: 1199.98px) {
   .bims-modulebar {
     height: auto;
     min-height: 0;
-    padding: 0;
     box-shadow: none;
     border-bottom: 0;
   }
-  /* Nothing to draw when it is closed — without this the background paints a
-     hairline even at zero height. */
-  .bims-modulebar:not(:has(.navbar-collapse.show)) { background: transparent; }
 }
 
 /* The bar is only expanded where all the menus fit, so it is always a single
@@ -126,12 +119,10 @@ img, svg, video { height: auto; }
   .bims-navbar .navbar-nav { flex-wrap: nowrap; }
 }
 
-/* The collapsed drawer itself is already defined in style.css (a right-anchored
-   320px panel that floats below the bar). Only the row rhythm is tightened here
-   so all 11 modules fit the panel without scrolling. */
+/* Row rhythm below the expand width: the module tier scrolls sideways rather
+   than wrapping, so its rows are tightened, not its gaps. */
 @media (max-width: 1199.98px) {
   .bims-navbar .navbar-nav .nav-link { padding-top: 5px !important; padding-bottom: 5px !important; }
-  .bims-navbar .navbar-nav { gap: 0 !important; }
 }
 
 /* ---- 4. filters and forms wrap on smaller screens ------------------------ */
