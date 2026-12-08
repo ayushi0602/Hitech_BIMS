@@ -16,3 +16,6 @@ web-build/
 # Release signing. Losing the keystore means never updating the Play listing
 # again, so this is backed up out of band, not committed.
 /credentials
+
+# Firebase config: kept out of the repository
+google-services.json

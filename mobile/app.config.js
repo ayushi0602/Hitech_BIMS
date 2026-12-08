@@ -50,6 +50,14 @@ function localVariant(config) {
   };
 }
 
+// The Firebase file is not in the repository. Point GOOGLE_SERVICES_JSON at it
+// to build with push notifications.
+function withFirebase(config) {
+  const file = process.env.GOOGLE_SERVICES_JSON;
+  if (!file) return config;
+  return { ...config, android: { ...config.android, googleServicesFile: file } };
+}
+
 module.exports = ({ config }) =>
-  process.env.APP_VARIANT === "local" ? localVariant(config) : config;
+  process.env.APP_VARIANT === "local" ? localVariant(config) : withFirebase(config);
 module.exports.localVariant = localVariant;

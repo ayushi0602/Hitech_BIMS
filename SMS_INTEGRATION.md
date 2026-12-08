@@ -68,7 +68,7 @@ All are optional; SMS stays disabled until `SMS_ENABLED=True`. See `.env.example
 | `SMS_GATEWAYHUB_ROUTE` | `1` | Provider route. |
 | `SMS_GATEWAYHUB_CHANNEL` | `2` | `2` = transactional, `1` = promotional. |
 | `SMS_GATEWAYHUB_DCS` | `0` | Data coding scheme (`0` GSM-7, `8` Unicode). |
-| `SMS_GATEWAYHUB_ENTITY_ID` | `1301160705981331943` | DLT entity ID (Indian traffic). |
+| `SMS_GATEWAYHUB_ENTITY_ID` | `your-entity-id` | DLT entity ID (Indian traffic). |
 | `SMS_GATEWAYHUB_DLT_TEMPLATE_ID` | — | DLT template ID (Indian traffic). |
 
 Secrets are read only in `settings.py` and used only inside the provider. They
